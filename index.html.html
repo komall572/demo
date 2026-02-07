@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head>  <meta charset="UTF-8">  <meta name="viewport" content="width=device-width, initial-scale=1">  <title>FoodHub | Discover Delicious Food</title>  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">  <link href="https://fonts.googleapis.com/css?family=Montserrat|Lato" rel="stylesheet">  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>  <style>
+  
+    body {
+  
+      font: 400 15px/1.8 Lato, sans-serif;
+  
+      color: #555;
+  
+      padding-top: 70px;
+  
+    }
+  
+
+  
+    h3 {
+  
+      letter-spacing: 5px;
+  
+      font-weight: bold;
+  
+    }
+  
+
+  
+    .navbar {
+  
+      background-color: #c0392b;
+  
+      border: none;
+  
+      font-family: Montserrat;
+  
+    }
+  
+
+  
+    .navbar-brand, .navbar-nav li a {
+  
+      color: #fff !important;
+  
+      letter-spacing: 3px;
+  
+    }
+  
+
+  
+    .navbar-brand img {
+  
+      height: 40px;
+  
+      margin-right: 10px;
+  
+    }
+  
+
+  
+    .carousel-inner img {
+  
+      width: 100%;
+  
+      height: 650px;
+  
+      object-fit: cover;
+  
+    }
+  
+
+  
+    .carousel-caption {
+  
+      background: rgba(0,0,0,0.5);
+  
+      padding: 20px;
+  
+      top: 50%;
+  
+      transform: translateY(-50%);
+  
+    }
+  
+
+  
+    .container {
+  
+      padding: 60px 20px;
+  
+    }
+  
+
+  
+    .dish-category {
+  
+      display: flex;
+  
+      gap: 20px;
+  
+      align-items: center;
+  
+      overflow-x: auto;
+  
+    }
+  
+
+  
+    .category {
+  
+      text-align: center;
+  
+      min-width: 120px;
+  
+    }
+  
+
+  
+    .category img {
+  
+      width: 100px;
+  
+      height: 100px;
+  
+      border-radius: 50%;
+  
+      object-fit: cover;
+  
+      transition: transform 0.3s;
+  
+    }
+  
+
+  
+    .category img:hover {
+  
+      margin-top: 8px;
+  
+      font-size: 14px;
+  
+      transform: scale(1.05);
+  
+    }
+  
+
+  
+    .see-all {
+  
+      display: flex;
+  
+      min-width: 80px;
+  
+      align-items: center;
+  
+      justify-content: center;
+  
+      font-weight: bold;
+  
+      cursor: pointer;
+  
+      color: #c0392b;
+  
+      flex: 0 0 auto;
+  
+    }
+  
+
+  
+    .hidden {
+  
+      display: none;
+  
+    }
+  
+    /* Container */
+  
+#top-restaurants {
+  
+  padding: 40px;
+  
+  background: #f8f8f8;
+  
+}
+  
+
+  
+/* Horizontal layout */
+  
+.restaurant-scroll {
+  
+  display: flex;
+  
+  gap: 25px;              /* distance between restaurants */
+  
+  overflow-x: auto;
+  
+  padding: 20px 0;
+  
+}
+  
+
+  
+/* Card design */
+  
+.restaurant-card {
+  
+  min-width: 200px;
+  
+  background: white;
+  
+  border-radius: 10px;
+  
+  padding: 10px;
+  
+  text-align: center;
+  
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  
+  flex-shrink: 0;         /* prevents stacking */
+  
+}
+  
+
+  
+/* Smaller Zomato-style images */
+  
+.restaurant-card img {
+  
+  width: 100%;
+  
+  height: 120px;          /* smaller image */
+  
+  object-fit: cover;
+  
+  border-radius: 8px;
+  
+  margin-bottom: 8px;
+  
+}
+  
+
+  
+/* Text */
+  
+.rating span {
+  
+  color: #666;
+  
+}
+  
+
+  
+.offer {
+  
+  color: #ff5722;
+  
+  font-weight: bold;
+  
+}
+  
+
+  
+/* Button */
+  
+.restaurant-card button {
+  
+  margin-top: 8px;
+  
+  padding: 6px 14px;
+  
+  border: none;
+  
+  background: #ff5722;
+  
+  color: white;
+  
+  border-radius: 6px;
+  
+  cursor: pointer;
+  
+}
+  
+
+  
+.restaurant-card button:hover {
+  
+  background: #e64a19;
+  
+}
+  
+.menu-box{
+  
+  background:#fff3e0;
+  
+  padding:10px;
+  
+  margin-top:10px;
+  
+  border-radius:6px;
+  
+  font-size:14px;
+  
+}
+  
+
+  
+.hidden{
+  
+  display:none;
+  
+}
+  
+  </style></head><body id="myPage"><!-- NAVBAR --><nav class="navbar navbar-default navbar-fixed-top">  <div class="container-fluid"><div class="navbar-header">
+
+  <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+
+    <span class="icon-bar"></span>
+
+    <span class="icon-bar"></span>
+
+    <span class="icon-bar"></span>                        
+
+  </button>
+
+  <a class="navbar-brand" href="#myPage">
+
+    <img src="https://img.icons8.com/color/48/000000/food.png" alt="Logo"> FoodHub
+
+  </a>
+
+</div>
+
+<div class="collapse navbar-collapse" id="myNavbar">
+
+  <ul class="nav navbar-nav navbar-right">
+
+    <li><a href="#myPage">HOME</a></li>
+
+    <li><a href="#types">VARIOUS TYPES</a></li>
+
+    <li><a href="#top">TOP RESTAURENTS</a></li>
+
+    <li><a href="#contact">CONTACT</a></li>
+
+  </ul>
+
+</div>
+
+  </div></nav><!-- CAROUSEL --><div id="myCarousel" class="carousel slide" data-ride="carousel">  <ol class="carousel-indicators"><li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+
+<li data-target="#myCarousel" data-slide-to="1"></li>
+
+<li data-target="#myCarousel" data-slide-to="2"></li>
+
+<li data-target="#myCarousel" data-slide-to="3"></li>
+
+<li data-target="#myCarousel" data-slide-to="4"></li>
+
+  </ol>  <div class="carousel-inner"><div class="item active">
+
+  <img src="https://img.freepik.com/free-photo/people-taking-photos-food_23-2149303524.jpg" width="750" height="421">
+
+  <div class="carousel-caption">
+
+    <h3>Delicious Food Delivered Fast</h3>
+
+    <p>Order from top restaurants near you</p>
+
+  </div>
+
+</div>
+
+<div class="item">
+
+  <img src="https://thumbs.dreamstime.com/b/hot-food-8671529.jpg" width="750" height="421">
+
+  <div class="carousel-caption">
+
+    <h3>Fresh and Hot Meals</h3>
+
+    <p>Experience food like never before</p>
+
+  </div>
+
+</div>
+
+<div class="item">
+
+  <img src="https://media.licdn.com/dms/image/v2/D5612AQFDtO0JUVxn4w/article-cover_image-shrink_720_1280/B56ZaF9dDMHsAI-/0/1746004202830?e=2147483647&v=beta&t=Jqyxo4yzDHccMs9-XiG7okYbqOEKvvSdlmzlC3KFvsk" width="750" height="421">
+
+  <div class="carousel-caption">
+
+    <h3>Flavors from Around the World</h3>
+
+    <p>Taste cuisines you love</p>
+
+  </div>
+
+</div>
+
+<div class="item">
+
+  <img src="https://img.freepik.com/free-photo/view-flour-brown-pot-round-cutting-board-fresh-vegetables-lemon-fallen-oil-bottle-eggs-different-spices-black_140725-144442.jpg?semt=ais_hybrid&w=740&q=80" width="750" height="421">
+
+  <div class="carousel-caption">
+
+    <h3>Quality Ingredients</h3>
+
+    <p>Fresh and healthy every day</p>
+
+  </div>
+
+</div>
+
+<div class="item">
+
+  <img src="https://thumbs.dreamstime.com/b/assortment-sweet-treats-sugary-feast-assortment-sugary-treats-including-cupcakes-cookies-marshmallows-french-fries-326184155.jpg" width="750" height="421 ">
+
+  <div class="carousel-caption">
+
+    <h3>Sweet Treats Delivered</h3>
+
+    <p>Indulge in desserts anytime</p>
+
+  </div>
+
+</div>
+
+  </div>  <a class="left carousel-control" href="#myCarousel" data-slide="prev"><span class="glyphicon glyphicon-chevron-left"></span>
+
+  </a>  <a class="right carousel-control" href="#myCarousel" data-slide="next"><span class="glyphicon glyphicon-chevron-right"></span>
+
+  </a></div><!-- VARIOUS TYPES --><div id="types" class="container text-center">  <h3>VARIOUS TYPES</h3>  <p><em>Choose from a variety of dishes</em></p>  <div class="dish-category"><div class="category">
+
+  <img src="https://img.freepik.com/premium-photo/typical-indian-dish-thali-vegetarian-dishes-one-large-round-plate-indian-food-sambar-appam_663265-3253.jpg">
+
+  <p><b>Thali</b></p>
+
+</div>
+
+<div class="category">
+
+  <img src="https://www.licious.in/blog/wp-content/uploads/2022/06/chicken-hyderabadi-biryani-01.jpg">
+
+  <p><b>Biryani</b></p>
+
+</div>
+
+<div class="category">
+
+  <img src="https://t3.ftcdn.net/jpg/00/27/57/96/360_F_27579652_tM7V4fZBBw8RLmZo0Bi8WhtO2EosTRFD.jpg">
+
+  <p><b>Pizza</b></p>
+
+</div>
+
+<div class="category">
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw2S5_Gi10ivUEWNYc6IADmWIud08vlhvhfQ&s">
+
+  <p><b>Paneer</b></p>
+
+</div>
+
+<div class="category">
+
+  <img src="https://assets.winni.in/product/primary/2024/3/94564.jpeg?dpr=2&w=220">
+
+  <p><b>Cakes</b></p>
+
+</div>
+
+<div class="category">
+
+  <img src="https://i.pinimg.com/736x/f1/18/f9/f118f915f302c0bb6510267090f7c7bd.jpg">
+
+  <p><b>Ice Cream</b></p>
+
+</div>
+
+<div class="category hidden">
+
+  <img src="https://thumbs.dreamstime.com/b/sandwiches-mozzarella-basil-tomatoes-italian-sandwich-grilled-italian-sausage-sandwich-mozzarella-tomatoes-159248278.jpg">
+
+  <p><b>Sandwich</b></p>
+
+</div>
+
+<div class="category hidden">
+
+  <img src="https://i.pinimg.com/474x/38/a5/35/38a5358643585060d05f1db42bb87a70.jpg">
+
+  <p><b>Momos</b></p>
+
+</div>
+
+<div class="category hidden">
+
+  <img src="https://i.pinimg.com/736x/df/0a/86/df0a86704f94f2e28c1eab054dc0c729.jpg">
+
+  <p><b>Paratha</b></p>
+
+</div>
+
+<div class="category hidden">
+
+  <img src="https://images.pexels.com/photos/14477873/pexels-photo-14477873.jpeg">
+
+  <p><b>Samosa</b></p>
+
+</div>
+
+
+
+<div class="see-all" onclick="showAll()">See All</div>
+
+  </div></div><!-- TOP RESTAURANTS --><div id="top" class="container">  <h3 class="text-center">TOP RESTAURANT</h3>  <p class="text-center"><em>Best places to eat near you</em></p>  <div class="restaurant-scroll"><div class="restaurant-card">
+
+  <img src="https://www.gastwerk.com/site/assets/files/72635/gastwerk-hotel-hamburg_restaurant-mangold_interior_06.1760x1100.jpg">
+
+  <h4><b>Leelavati Palace</b></h4>
+
+  <p class="rating">⭐⭐⭐⭐ <span>4</span></p>
+
+  <p class="offer">🔥 20% OFF up to ₹100</p>
+
+  <button onclick="showMenu('menu1')">View Menu</button>
+
+  <div id="menu1" class="menu-box hidden">
+
+ <p>🍛 Veg Thali – ₹180</p>
+
+ <p>🍗 Chicken Biryani – ₹220</p>
+
+ <p>🥤 Soft Drink – ₹40</p>
+
+ </div>         
+
+
+
+</div>
+
+
+
+<div class="restaurant-card">
+
+  <img src="https://b.zmtcdn.com/data/pictures/6/21836996/8b503424ff8c6e07f90497cf2b18d763_featured_v3.jpg">
+
+  <h4><b>Hotel Shree Panjurli</b></h4>
+
+  <p class="rating">⭐⭐⭐⭐ <span>4.2</span></p>
+
+  <p class="offer">🎉 Free Delivery</p>
+
+  <button onclick="alert('Opening menu...')">View Menu</button>
+
+
+
+</div>
+
+
+
+<div class="restaurant-card">
+
+  <img src="https://eastindianrecipes.net/wp-content/uploads/2022/09/How-to-Make-North-Indian-Thali-Vegetarian-7.jpg">
+
+  <h4><b>Canara Hotel</b></h4>
+
+  <p class="rating">⭐⭐⭐⭐⭐ <span>4.7</span></p>
+
+  <p class="offer">🍕 Buy 1 Get 1</p>
+
+  <button onclick="alert('Opening menu...')">View Menu</button>
+
+</div>
+
+
+
+<div class="restaurant-card">
+
+  <img src="https://static.wixstatic.com/media/350011_acb637f1f6994107a3ca183be94ab71c~mv2.jpg/v1/crop/x_0,y_579,w_2048,h_1912/fill/w_280,h_261,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/JA_RoyalHotel-25.jpg">
+
+  <h4><b>President Hotel</b></h4>
+
+  <p class="rating">⭐⭐⭐⭐ <span>4.3</span></p>
+
+  <p class="offer">💥 Flat ₹150 OFF</p>
+
+  <button onclick="alert('Opening menu...')">View Menu</button>
+
+</div>
+
+
+
+<div class="restaurant-card">
+
+  <img src="https://plus.unsplash.com/premium_photo-1661883237884-263e8de8869b?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHx8MA%3D%3D">
+
+  <h4><b>Food Junction</b></h4>
+
+  <p class="rating">⭐⭐⭐⭐⭐ <span>4.9</span></p>
+
+  <p class="offer">🥗 Healthy Combos</p>
+
+  <button onclick="alert('Opening menu...')">View Menu</button>
+
+</div>
+
+<div class="restaurant-card">
+
+  <img src="https://www.thespruceeats.com/thmb/hqqNrNhIpqPqV2u0T0K-IUzUsEo=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-cuisine-of-north-india-1957883-d32a933f506d43f59ac38a8eb956884a.jpg">
+
+  <h4><b>Trupti Special</b></h4>
+
+  <p class="rating">⭐⭐⭐ <span>3.5</span></p>
+
+  <p class="offer">🥗 Good Food</p>
+
+  <button onclick="alert('Opening menu...')">View Menu</button>
+
+</div>
+
+  </div></div><!-- CONTACT --><div id="contact" class="container text-center">  <h3>CONTACT FOODHUB</h3>  <p>We’d love to hear from you!</p>  <form><input class="form-control" placeholder="Name" required><br>
+
+<input class="form-control" placeholder="Email" required type="email"><br>
+
+<textarea class="form-control" placeholder="Message" required></textarea><br>
+
+<button class="btn btn-danger">Send</button>
+
+  </form></div><!-- FOOTER --><footer class="text-center">  <p>© 2026 FoodHub | Taste the Best</p></footer><script>
+  
+  // Add to cart popup
+  
+  $('.add-to-cart').click(function() {
+  
+    alert('Added to cart!');
+  
+  });
+  
+
+  
+  function showAll() {
+  
+    const hiddenItems = document.querySelectorAll('.category.hidden');
+  
+    hiddenItems.forEach(item => {
+  
+      item.classList.remove('hidden');
+  
+    });
+  
+    document.querySelector('.see-all').style.display = 'none';
+  
+  }
+  
+</script><script>
+  
+function showMenu(id){
+  
+  var menu = document.getElementById(id);
+  
+  menu.classList.toggle("hidden");
+  
+}
+  
+</script></body></html>
